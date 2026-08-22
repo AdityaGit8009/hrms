@@ -1,0 +1,216 @@
+:root {
+	--ink: #0B1F3A;
+	--slate: #5B6472;
+	--bg: #EEF3FB;
+	--card: #FFFFFF;
+	--blue-deep: #0B2E6B;
+	--blue-mid: #2563EB;
+	--blue-sky: #4F9CF9;
+	--line: #E1E8F5;
+}
+
+/* ===== Global safety reset scoped to dashboard ===== */
+.hrs-dash,
+.hrs-dash * {
+	box-sizing: border-box;
+}
+
+.hrs-dash {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+	background: var(--bg);
+	padding: 2.5rem 2rem 3rem;
+	border-radius: 12px;
+	overflow-x: hidden;      /* kills the stray horizontal scrollbar */
+	max-width: 100%;
+}
+
+.hrs-dash .container-fluid {
+	width: 100%;
+	max-width: 100%;
+	padding-left: 0;
+	padding-right: 0;
+	overflow-x: hidden;
+}
+
+/* ===== Custom grid system (overrides Bootstrap row/col so layout never breaks) ===== */
+.hrs-dash .row {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0 -0.5rem;
+	width: 100%;
+}
+
+.hrs-dash [class*="col-"] {
+	padding: 0 0.5rem;
+	width: 100%;
+}
+
+/* Desktop widths */
+@media (min-width: 576px) {
+	.hrs-dash .col-sm-4 { flex: 0 0 33.3333%; max-width: 33.3333%; }
+	.hrs-dash .col-sm-8 { flex: 0 0 66.6667%; max-width: 66.6667%; }
+	.hrs-dash .col-sm-12 { flex: 0 0 100%; max-width: 100%; }
+}
+
+/* Mobile: stack everything cleanly */
+@media (max-width: 575px) {
+	.hrs-dash [class*="col-"] {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+}
+
+.hrs-header {
+	border-radius: 16px;
+	background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 55%, var(--blue-sky) 100%);
+	padding: 2.25rem 2.5rem;
+	margin-bottom: 2rem;
+}
+
+.hrs-eyebrow {
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #BEE0FF;
+	margin: 0 0 0.5rem;
+}
+
+.hrs-title {
+	font-weight: 700;
+	font-size: 1.9rem;
+	color: #FFFFFF;
+	margin: 0 0 0.35rem;
+}
+
+.hrs-subtitle {
+	color: #D6E4FA;
+	font-size: 0.95rem;
+	font-weight: 600;
+	margin: 0;
+}
+
+.hrs-section-label {
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--slate);
+	margin: 0 0 0.85rem 0.15rem;
+}
+
+.hrs-row.row {
+	margin-bottom: 1.75rem;
+}
+
+.hrs-row.row > [class*="col-"] {
+	margin-bottom: 1rem;
+}
+
+.hrs-card {
+	background: var(--card);
+	border-radius: 14px;
+	border: 1px solid var(--line);
+	padding: 1.5rem;
+	position: relative;
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(11, 31, 58, 0.05);
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+	height: 100%;
+}
+
+.hrs-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 10px 24px rgba(11, 31, 58, 0.1);
+}
+
+.hrs-card::before {
+	content: "";
+	position: absolute;
+	left: 0; top: 0; bottom: 0;
+	width: 4px;
+}
+
+.hrs-card.deep::before { background: var(--blue-deep); }
+.hrs-card.mid::before { background: var(--blue-mid); }
+.hrs-card.sky::before { background: var(--blue-sky); }
+
+.hrs-label {
+	font-size: 0.86rem;
+	font-weight: 700;
+	color: var(--slate);
+	margin: 0 0 0.4rem;
+}
+
+.hrs-value {
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 2.15rem;
+	font-weight: 700;
+	background: linear-gradient(90deg, var(--blue-deep), var(--blue-mid));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	margin: 0;
+}
+
+.hrs-panel {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 1.5rem;
+	height: 100%;
+	box-shadow: 0 1px 2px rgba(11, 31, 58, 0.05);
+	overflow: hidden;
+}
+
+.hrs-panel-title {
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--ink);
+	margin: 0 0 1rem;
+}
+
+.hrs-chart-img {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+
+.hrs-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+.hrs-action-btn {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.7rem 0.9rem;
+	border-radius: 10px;
+	background: var(--bg);
+	color: var(--ink);
+	font-size: 0.88rem;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background 0.15s ease;
+	white-space: nowrap;
+}
+
+.hrs-action-btn:hover {
+	background: var(--line);
+}
+
+.hrs-action-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+
+.hrs-action-dot.deep { background: var(--blue-deep); }
+.hrs-action-dot.mid { background: var(--blue-mid); }
+.hrs-action-dot.sky { background: var(--blue-sky); }

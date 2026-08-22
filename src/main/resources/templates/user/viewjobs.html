@@ -1,0 +1,39 @@
+<html lang="en" th:replace="~{user/userbase :: layout(~{::main})}">
+<body>
+	<main>
+		<h2 style="color: blue; text-align: center;">View Post Jobs</h2>
+		<div th:if="${msg}">
+			<p th:text="${msg}" style="color: green; text-align: center;"></p>
+		</div>
+		</hr>
+		<table class="table table-bordered">
+			<tr>
+				<th>Id</th>
+				<th>Title</th>
+				<th>Description</th>
+				<th>Location</th>
+				<th>Salary</th>
+				<th>Job Type</th>
+				<th>Last Date</th>
+				<th>Posted Date</th>
+				<th>Apply</th>
+			</tr>
+			<tr th:each="j : ${jinfo}">
+				<td th:text="${j.id}"></td>
+				<td th:text="${j.title}"></td>
+				<td th:text="${j.description}"></td>
+				<td th:text="${j.location}"></td>
+				<td th:text="${j.salary}"></td>
+
+				<td th:text="${j.jobtype}"></td>
+				<td th:text="${j.lastdate}"></td>
+
+				<td th:text="${j.postdate}"></td>
+				<td><a th:href="@{/user/applyjob/{id}(id=${j.id})}">
+						<button type="button" class="btn btn-primary btn-sm">Apply</button>
+				</a></td>
+			</tr>
+		</table>
+	</main>
+</body>
+</html>

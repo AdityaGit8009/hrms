@@ -1,0 +1,58 @@
+<html lang="en" th:replace="~{admin/adminbase :: layout(~{::main})}">
+
+<body>
+	<main>
+		<h2 style="color: blue; text-align: centre;">Post Job Details</h2>
+		<hr />
+		<form method="post" th:action="@{/admin/postjob}" th:object="${jdto}">
+			<table class="table table-bordered">
+				<tr>
+					<td>Enter Job Title</td>
+					<td><input type="text" th:field="${jdto.title}"
+						class="form-control" required /></td>
+				</tr>
+				<tr>
+					<td>Enter Description</td>
+					<td><textarea th:field="${jdto.description}"
+							class="form-control" required></textarea></td>
+				</tr>
+				
+				<tr>
+					<td>Enter Salary</td>
+					<td><input type="number" th:field="${jdto.salary}"
+						class="form-control" required /></td>
+				</tr>
+				
+				<tr>
+					<td>Location</td>
+					<td><input type="text" th:field="${jdto.location}"
+						class="form-control" required /></td>
+				</tr>
+				<tr>
+					<td>Select Job Type</td>
+					<td><select class="form-control" th:field="${jdto.jobtype}">
+							<option value="part-time">part Time</option>
+							<option value="Full-time">full Time</option>
+							<option value="Internship">internship</option>
+
+					</select></td>
+				</tr>
+				<tr>
+					<td>Enter Last Date</td>
+					<td><input type="date" th:field="${jdto.lastdate}"
+						class="form-control" required /></td>
+				</tr>
+				
+				
+				<tr>
+					<td></td>
+					<td>
+						<button type="submit" class="btn btn-primary">Post Jobs</button>
+					</td>
+				</tr>
+
+			</table>
+		</form>
+	</main>
+</body>
+</html>

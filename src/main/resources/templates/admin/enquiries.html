@@ -1,0 +1,32 @@
+<html lang="en" th:replace="~{admin/adminbase :: layout(~{::main})}">
+<body>
+	<main>
+		<h2 style="color: blue; text-align: center;">View Enquiries</h2>
+		<div th:if="${msg}">
+		<p th:text="${msg}" style="color:red;text-align:center;"></p>
+		</div>
+		<hr />
+		<table class="table table-bordered">
+			<tr>
+				<th>Id</th>
+				<th>Name</th>
+				<th>Address</th>
+				<th>Contact No</th>
+				<th>Email Address</th>
+				<th>Enquiry Text</th>
+				<th>Delete</th>
+
+			</tr>
+			<tr th:each="e : ${enq}">
+				<td th:text="${e.id}"></td>
+				<td th:text="${e.name}"></td>
+				<td th:text="${e.address}"></td>
+				<td th:text="${e.contactno}"></td>
+				<td th:text="${e.emailaddress}"></td>
+				<td th:text="${e.enquirytext}"></td>
+				<td><a th:href="@{/admin/deleteenq(id=${e.id})}" class="btn btn-danger btn-sm">Delete </a></td>
+			</tr>
+		</table>
+	</main>
+</body>
+</html>

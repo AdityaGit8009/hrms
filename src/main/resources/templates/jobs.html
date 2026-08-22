@@ -1,0 +1,756 @@
+<html lang="en" th:replace="~{base::layout(~{::main})}">
+<body>
+<main>
+
+    <style>
+        .jobs-page {
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+            background: #fff;
+        }
+
+        /* ===== Hero ===== */
+        .jobs-hero {
+            background: linear-gradient(135deg, #4c5fd6 0%, #3a48bf 100%);
+            color: #fff;
+            padding: 90px 20px 150px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .jobs-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 22px 22px;
+            opacity: 0.35;
+        }
+
+        .hero-inner {
+            position: relative;
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-badge,
+        .section-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 999px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #d8dbe0;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 18px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.14;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .hero-text h1 span { color: #b6c2f7; }
+
+        .hero-text p {
+            margin-top: 16px;
+            font-size: 17px;
+            color: #dbe5ea;
+            max-width: 440px;
+        }
+
+        .hero-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            border-radius: 999px;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #4c5fd6 0%, #3a48bf 100%);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary.on-light {
+            background: #fff;
+            color: #3a48bf;
+            border: 1px solid #e5e7eb;
+        }
+
+        /* ===== Stats strip (overlaps hero) ===== */
+        .stats-strip {
+            max-width: 1180px;
+            margin: -70px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 26px 18px;
+            text-align: center;
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #fff;
+            margin: 0 auto 12px;
+        }
+
+        .stat-icon.navy { background: #3a48bf; }
+        .stat-icon.orange { background: #4c5fd6; }
+        .stat-icon.green { background: #2f3aa8; }
+        .stat-icon.purple { background: #5b3fc0; }
+
+        .stat-card strong { display: block; font-size: 24px; color: #1f2937; }
+        .stat-card span { font-size: 12px; color: #6b7280; }
+
+        /* ===== Search bar ===== */
+        .search-bar {
+            max-width: 1180px;
+            margin: 30px auto 0;
+            padding: 0 20px;
+        }
+
+        .search-form {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+            padding: 14px 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-form input[type="text"] {
+            flex: 1 1 220px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .search-form select {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            color: #334155;
+            background: #fff;
+        }
+
+        .search-form .btn-primary { padding: 12px 26px; }
+
+        /* ===== White section wrapper ===== */
+        .white-section { background: #fff; padding: 80px 20px; }
+        .section-inner { max-width: 1180px; margin: 0 auto; }
+        .section-head { text-align: center; margin-bottom: 34px; }
+        .section-head h2 { font-size: 36px; margin: 12px 0 8px; color: #24313c; }
+        .section-head p { color: #6b7280; margin: 0; }
+
+        /* ===== Job list ===== */
+        .job-list { max-width: 700px; margin: 0 auto; display: grid; gap: 20px; }
+
+        .job-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+            padding: 24px 26px;
+        }
+
+        .job-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 1px solid #eef0f3;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+
+        .job-card-title { display: flex; gap: 14px; align-items: center; }
+
+        .job-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4c5fd6 0%, #3a48bf 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex: 0 0 42px;
+        }
+
+        .job-card-title h4 { margin: 0 0 4px; font-size: 17px; color: #1f2937; }
+        .job-card-title p { margin: 0; font-size: 13px; color: #6b7280; }
+
+        .job-id-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #6b7280;
+            background: #f3f4f6;
+            border-radius: 999px;
+            padding: 5px 12px;
+            white-space: nowrap;
+        }
+
+        .job-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 20px;
+            font-size: 13.5px;
+            color: #374151;
+            margin-bottom: 16px;
+        }
+
+        .job-detail-grid b { color: #1f2937; }
+
+        .job-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0; }
+
+        .job-tag {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #eaedfb;
+            color: #3a48bf;
+        }
+
+        .job-tag.green { background: #e5f5ee; color: #1f7a5c; }
+        .job-tag.grey { background: #f3f4f6; color: #4b5563; }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+            background: #eef0fb;
+            border-radius: 16px;
+        }
+
+        /* ===== Why / benefits shared grid system ===== */
+        .why-section { background: #eef0fb; padding: 72px 20px 90px; }
+        .why-inner { max-width: 1180px; margin: 0 auto; text-align: center; }
+        .why-inner h2 { font-size: 36px; margin: 12px 0 8px; color: #24313c; }
+        .why-inner > p { color: #6b7280; margin-bottom: 34px; }
+
+        .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+        .why-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px 20px;
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+            text-align: center;
+        }
+
+        .why-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4c5fd6 0%, #3a48bf 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin: 0 auto 14px;
+        }
+
+        .why-card h3 { margin: 0 0 8px; font-size: 15.5px; color: #1f2937; }
+        .why-card p { margin: 0; font-size: 13px; line-height: 1.55; color: #6b7280; }
+
+        /* ===== Process timeline ===== */
+        .process-track {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            position: relative;
+        }
+
+        .process-track::before {
+            content: "";
+            position: absolute;
+            top: 26px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background-image: linear-gradient(to right, #cbd5e1 60%, transparent 40%);
+            background-size: 14px 2px;
+            background-repeat: repeat-x;
+            z-index: 0;
+        }
+
+        .process-step { position: relative; z-index: 1; text-align: center; padding: 0 8px; }
+
+        .process-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4c5fd6 0%, #3a48bf 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin: 0 auto 14px;
+        }
+
+        .process-step h4 { margin: 0 0 6px; font-size: 15px; color: #1f2937; }
+        .process-step p { margin: 0; font-size: 12.5px; color: #6b7280; line-height: 1.5; }
+
+        /* ===== Benefits (plain icons) ===== */
+        .benefit-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 16px;
+            text-align: center;
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+        }
+
+        .benefit-icon { font-size: 26px; margin-bottom: 12px; display: block; filter: saturate(1.3); }
+        .benefit-card p { margin: 0; font-size: 14px; font-weight: 600; color: #1f2937; }
+
+        /* ===== CTA banner (blue) ===== */
+        .cta-banner {
+            background: linear-gradient(135deg, #4c5fd6 0%, #3a48bf 100%);
+            color: #fff;
+            text-align: center;
+            padding: 76px 20px;
+        }
+
+        .cta-banner h2 { font-size: 32px; margin: 0 0 12px; }
+        .cta-banner p { color: #dbe5ea; max-width: 480px; margin: 0 auto 28px; }
+        .actions-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+        /* ===== Contact info strip ===== */
+        .contact-info-strip { background: #fff; padding: 70px 20px 30px; }
+        .contact-info-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .contact-info-card {
+            background: #fff;
+            border: 1px solid #eef0f3;
+            border-radius: 16px;
+            padding: 26px 18px;
+            text-align: center;
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+        }
+
+        .contact-info-card .why-icon { background: #eef0fb; color: #3a48bf; }
+        .contact-info-card h4 { margin: 0 0 4px; font-size: 14px; color: #1f2937; }
+        .contact-info-card p { margin: 0; font-size: 12.5px; color: #6b7280; }
+
+        .social-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 26px 0 0;
+        }
+
+        .social-row a {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            color: #334155;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* ===== Still looking banner ===== */
+        .still-looking-wrap { padding: 40px 20px 80px; }
+
+        .still-looking {
+            max-width: 1180px;
+            margin: 0 auto;
+            background: #eef0fb;
+            border-radius: 18px;
+            padding: 26px 32px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .still-looking .why-icon {
+            background: #fff;
+            color: #3a48bf;
+            flex: 0 0 52px;
+            width: 52px;
+            height: 52px;
+            font-size: 20px;
+        }
+
+        .still-looking-text { flex: 1 1 320px; }
+        .still-looking-text h4 { margin: 0 0 4px; font-size: 16px; color: #1f2937; }
+        .still-looking-text p { margin: 0; font-size: 13.5px; color: #55606f; }
+
+        .still-looking .actions-row { justify-content: flex-start; }
+
+        @media (max-width: 992px) {
+            .hero-inner { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 38px; }
+            .stats-strip { grid-template-columns: 1fr 1fr; }
+            .why-grid { grid-template-columns: 1fr 1fr; }
+            .process-track { grid-template-columns: 1fr 1fr; }
+            .process-track::before { display: none; }
+            .contact-info-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 576px) {
+            .jobs-hero { padding: 70px 16px 170px; }
+            .hero-text h1 { font-size: 30px; }
+            .stats-strip, .why-grid, .process-track, .contact-info-grid { grid-template-columns: 1fr; }
+            .search-form { flex-direction: column; align-items: stretch; }
+            .job-detail-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <section class="jobs-page">
+
+        <!-- ===== Hero ===== -->
+        <div class="jobs-hero">
+            <div class="hero-inner">
+                <div class="hero-text">
+                    <span class="hero-badge">HR SYNERGY CAREERS</span>
+                    <h1>Find Your <span>Dream Job</span></h1>
+                    <p>Explore exciting career opportunities and join the HR Synergy family.</p>
+                    <div class="hero-actions">
+                        <a href="#openings" class="btn-primary">💼 View Open Positions</a>
+                        <a th:href="@{/registration}" class="btn-secondary">👤 Register Now</a>
+                    </div>
+                </div>
+                <div class="hero-media">
+                    <img src="images/jobb.jpeg"
+                         alt="HR Synergy team in a friendly interview conversation">
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Stats strip (dynamic) ===== -->
+        <div class="stats-strip">
+            <div class="stat-card">
+                <div class="stat-icon navy">💼</div>
+                <strong th:text="${totalJobs}">1</strong>
+                <span>Total Jobs Available</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">👤</div>
+                <strong th:text="${activeVacancies}">63</strong>
+                <span>Active Vacancies</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">🏢</div>
+                <strong th:text="${departmentsHiring}">8</strong>
+                <span>Departments Hiring</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">🎓</div>
+                <strong th:text="${freshersWelcome} ? 'Yes' : 'No'">Yes</strong>
+                <span>Freshers Welcome</span>
+            </div>
+        </div>
+
+        <!-- ===== Search / filter bar ===== -->
+        <div class="search-bar">
+            <form class="search-form" method="get" th:action="@{/jobs}">
+                <input type="text" name="keyword" placeholder="🔍 Search jobs by profile or qualification..." th:value="${param.keyword}">
+                <select name="department">
+                    <option value="">Department</option>
+                    <option th:each="d : ${departments}" th:value="${d}" th:text="${d}" th:selected="${d == param.department}">Department</option>
+                </select>
+                <select name="experience">
+                    <option value="">Experience</option>
+                    <option value="0-1">0-1 yrs</option>
+                    <option value="1-3">1-3 yrs</option>
+                    <option value="3-5">3-5 yrs</option>
+                    <option value="5+">5+ yrs</option>
+                </select>
+                <select name="qualification">
+                    <option value="">Qualification</option>
+                    <option th:each="q : ${qualifications}" th:value="${q}" th:text="${q}" th:selected="${q == param.qualification}">Qualification</option>
+                </select>
+                <button type="submit" class="btn-primary">🔽 Search</button>
+            </form>
+        </div>
+
+        <!-- ===== Current Job Openings (dynamic) ===== -->
+        <div class="white-section" id="openings">
+            <div class="section-inner">
+                <div class="section-head">
+                    <span class="section-badge" style="border-color:#d1d5db; color:#556070; background:transparent;">OPEN POSITIONS</span>
+                    <h2>Current Job Openings</h2>
+                    <p>Browse our latest opportunities and find the role that fits you best.</p>
+                </div>
+
+                <div class="job-list">
+                    <!-- Loop over jobs passed from the controller, e.g. model.addAttribute("jobs", jobList) -->
+                    <div th:each="job : ${jobs}" class="job-card">
+                        <div class="job-card-head">
+                            <div class="job-card-title">
+                                <div class="job-icon">💼</div>
+                                <div>
+                                    <h4 th:text="${job.title}">Java Developer</h4>
+                                    <p th:text="${job.department}">HR Synergy</p>
+                                </div>
+                            </div>
+                            <span class="job-id-badge" th:text="'ID #' + ${job.id}">ID #2</span>
+                        </div>
+
+                        <div class="job-detail-grid">
+                            <div>🎓 <b>Qualification:</b> <span th:text="${job.qualification}">Btech</span></div>
+                            <div>👤 <b>Experience:</b> <span th:text="${job.experience}">2</span></div>
+                            <div>👥 <b>Vacancies:</b> <span th:text="${job.vacancies}">5</span></div>
+                            <div>📅 <b>Posted:</b> <span th:text="${#temporals.format(job.postedDate, 'dd MMM yyyy')}">—</span></div>
+                        </div>
+
+                        <div class="job-tags">
+                            <span class="job-tag">👤 <span th:text="${job.experience}">2</span> yrs</span>
+                            <span class="job-tag grey" th:text="${job.qualification}">Btech</span>
+                            <span class="job-tag green">👥 <span th:text="${job.vacancies}">5</span> Openings</span>
+                        </div>
+                    </div>
+
+                    <!-- Shown only when no jobs are open -->
+                    <div class="empty-state" th:if="${#lists.isEmpty(jobs)}">
+                        <p>No open positions right now — check back soon or register to be notified.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Why Join HR Synergy ===== -->
+        <div class="why-section">
+            <div class="why-inner">
+                <span class="section-badge" style="border-color:#d1d5db; color:#556070; background:transparent;">WHY JOIN US</span>
+                <h2>Why Join HR Synergy?</h2>
+                <p>We invest in our people because they're the heart of everything we build.</p>
+                <div class="why-grid">
+                    <div class="why-card">
+                        <div class="why-icon">📈</div>
+                        <h3>Career Growth</h3>
+                        <p>Clear paths to grow your career at your own pace.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">🎓</div>
+                        <h3>Learning Programs</h3>
+                        <p>Ongoing programs to sharpen your skills and expertise.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">🤝</div>
+                        <h3>Friendly Culture</h3>
+                        <p>A collaborative, inclusive culture that welcomes everyone.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">💰</div>
+                        <h3>Competitive Salary</h3>
+                        <p>Compensation that reflects your skills and contribution.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">🏠</div>
+                        <h3>Flexible Work</h3>
+                        <p>Hybrid and flexible schedules that respect your life.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">🏆</div>
+                        <h3>Recognition</h3>
+                        <p>Your hard work and wins are seen and celebrated.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">🧑‍🏫</div>
+                        <h3>Training</h3>
+                        <p>Structured onboarding and continuous skill training.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">📊</div>
+                        <h3>Promotion Opportunities</h3>
+                        <p>Internal mobility and promotions based on merit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Hiring process timeline ===== -->
+        <div class="white-section">
+            <div class="section-inner">
+                <div class="section-head">
+                    <span class="section-badge" style="border-color:#d1d5db; color:#556070; background:transparent;">THE PROCESS</span>
+                    <h2>Our Hiring Process</h2>
+                    <p>A simple, transparent path from application to offer letter.</p>
+                </div>
+                <div class="process-track">
+                    <div class="process-step">
+                        <div class="process-icon">📝</div>
+                        <h4>Apply</h4>
+                        <p>Submit your application for the role you want.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon">🔍</div>
+                        <h4>Resume Screening</h4>
+                        <p>Our recruiters review your profile and experience.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon">💻</div>
+                        <h4>Technical Interview</h4>
+                        <p>Showcase your skills with our technical panel.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon">💬</div>
+                        <h4>HR Discussion</h4>
+                        <p>A friendly conversation about fit, role, and expectations.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon">📨</div>
+                        <h4>Offer Letter</h4>
+                        <p>Welcome aboard! We'll send your official offer letter.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Employee Benefits ===== -->
+        <div class="why-section">
+            <div class="why-inner">
+                <span class="section-badge" style="border-color:#d1d5db; color:#556070; background:transparent;">BENEFITS</span>
+                <h2>Employee Benefits</h2>
+                <p>We take care of our people, on and off the clock.</p>
+                <div class="why-grid">
+                    <div class="benefit-card"><span class="benefit-icon">❤️</span><p>Health Insurance</p></div>
+                    <div class="benefit-card"><span class="benefit-icon">🏖️</span><p>Paid Leave</p></div>
+                    <div class="benefit-card"><span class="benefit-icon">🏆</span><p>Performance Bonus</p></div>
+                    <div class="benefit-card"><span class="benefit-icon">📘</span><p>Learning Opportunities</p></div>
+                    <div class="benefit-card"><span class="benefit-icon">⚖️</span><p>Work-Life Balance</p></div>
+                    <div class="benefit-card"><span class="benefit-icon">🎉</span><p>Annual Events</p></div>
+                    <div class="benefit-card"><span class="benefit-icon">🌱</span><p>Professional Growth</p></div>
+                    <div class="benefit-card"><span class="benefit-icon">🤝</span><p>Team Support</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CTA banner ===== -->
+        <div class="cta-banner">
+            <h2>Ready to Start Your Career?</h2>
+            <p>Join our growing team today and build something great with HR Synergy.</p>
+            <div class="actions-row">
+                <a class="btn-secondary on-light" th:href="@{/registration}">👤 Register</a>
+            </div>
+        </div>
+
+        <!-- ===== Contact info strip ===== -->
+        <div class="contact-info-strip">
+            <div class="contact-info-grid">
+                <div class="contact-info-card">
+                    <div class="why-icon">✉️</div>
+                    <h4>Email</h4>
+                    <p>careers@hrsynergy.com</p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="why-icon">📞</div>
+                    <h4>Phone</h4>
+                    <p>+91 522 456 7890</p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="why-icon">📍</div>
+                    <h4>Office Address</h4>
+                    <p>Synergy Towers, Gomti Nagar, Lucknow, UP</p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="why-icon">🕒</div>
+                    <h4>Working Hours</h4>
+                    <p>Mon – Sat, 9:30 AM – 6:30 PM</p>
+                </div>
+            </div>
+            <div class="social-row">
+                <a href="#">in</a>
+                <a href="#">𝕏</a>
+                <a href="#">f</a>
+                <a href="#">📷</a>
+            </div>
+        </div>
+
+        <!-- ===== Still looking banner ===== -->
+        <div class="still-looking-wrap">
+            <div class="still-looking">
+                <div class="why-icon">🔍</div>
+                <div class="still-looking-text">
+                    <h4>Still Looking?</h4>
+                    <p>Can't find the right opportunity? Register your profile and we'll contact you when a suitable position becomes available.</p>
+                </div>
+                <div class="actions-row">
+                    <a class="btn-primary" th:href="@{/registration}">👤 Register</a>
+                    <a class="btn-secondary on-light" th:href="@{/contactus}">📩 Contact HR</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,157 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#edf3fb;
+   overflow-y:auto;
+    min-height:100vh;
+  
+}
+
+.login-container{
+    width:1000px;
+    max-width:95%;
+    margin:0 auto;
+    height:720px;
+    background:white;
+    border-radius:25px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.15);
+}
+
+.left-box{
+    width:45%;
+    background:linear-gradient(180deg,#1877f2,#3023ae);
+    color:white;
+    padding:60px 40px;
+}
+
+.logo{
+    width:60px;
+    height:60px;
+    background:rgba(255,255,255,0.2);
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    margin-bottom:40px;
+}
+
+.left-box h1{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.left-box p{
+    line-height:28px;
+    margin-bottom:40px;
+}
+
+.left-box ul{
+    list-style:none;
+}
+
+.left-box ul li{
+    margin-bottom:20px;
+    font-size:18px;
+}
+
+.right-box{
+    width:55%;
+    padding:60px;
+    owerflow-y:auto;
+}
+
+.right-box h1{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.text{
+    color:gray;
+    margin-bottom:35px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-top:20px;
+    margin-bottom:8px;
+}
+
+input,select{
+    width:100%;
+    height:50px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding-left:15px;
+    font-size:16px;
+    margin-bottom:10px;
+}
+
+button{
+    width:100%;
+    height:55px;
+    border:none;
+    border-radius:30px;
+    margin-top:25px;
+    background:linear-gradient(to right,#0d6efd,#3527d8);
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+a{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    text-decoration:none;
+    color:#0d6efd;
+    font-weight:bold;
+}
+
+
+.card{
+    border-radius:20px;
+    height:auto;
+}
+
+.card-header{
+    border-radius:20px 20px 0 0 !important;
+}
+
+.form-control{
+    border-radius:10px;
+}
+
+.form-control:focus{
+    border:2px solid #0d6efd;
+    box-shadow:none;
+}
+
+.btn{
+    border-radius:10px;
+    font-size:18px;
+}
+
+label{
+    margin-bottom:6px;
+    font-weight:bold;
+}
+footer {
+            background-color: #0d1117;
+            color: #a3b3c9;
+        }
+        footer a {
+            color: #a3b3c9;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #fff;
+        }

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"
+      th:replace="~{admin/adminbase :: layout(~{::main})}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>View Job Seekers</title>
+</head>
+
+<body>
+
+<main>
+
+    <h1>View Job Seekers</h1>
+
+    <div style="overflow-x:auto; margin-top:30px;">
+
+        <table border="1"
+               style="width:100%; border-collapse:collapse;">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Contact No</th>
+                    <th>Email Address</th>
+                    <th>Qualifications</th>
+                    <th>Experience</th>
+                    <th>Key Skills</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="user : ${users}">
+
+                    <td th:text="${user.name}"></td>
+                    <td th:text="${user.gender}"></td>
+                    <td th:text="${user.contactno}"></td>
+                    <td th:text="${user.emailaddress}"></td>
+                    <td th:text="${user.qualification}"></td>
+                    <td th:text="${user.experience}"></td>
+                    <td th:text="${user.keyskill}"></td>
+                    <td th:text="${user.address}"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+</body>
+</html>

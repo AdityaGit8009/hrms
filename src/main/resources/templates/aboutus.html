@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base::layout(~{::main})}">
+
+<body>
+<main>
+
+
+<style>
+  :root{
+    --blue:#4457f5;
+    --purple:#7b3ff2;
+    --grad: linear-gradient(115deg, #3d55f0 0%, #7b3ff2 100%);
+    --bg-light:#f5f7fb;
+    --text-dark:#151a30;
+    --text-muted:#5b6478;
+    --green:#1fae5f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--text-dark);
+    background: #fff;
+  }
+  img{max-width:100%; display:block;}
+  .container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+  a{text-decoration:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background: var(--grad);
+    position:relative;
+    padding:70px 0 90px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:url('images/off1.jpg');
+    background-size:cover;
+    background-position:center;
+    opacity:.18;
+    mix-blend-mode:overlay;
+  }
+  .hero-inner{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+  .hero-left{
+    max-width:560px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,.18);
+    color:#fff;
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:22px;
+  }
+  .hero-left h1{
+    font-size:44px;
+    color:#fff;
+    font-weight:800;
+    margin-bottom:18px;
+    line-height:1.15;
+  }
+  .hero-left p{
+    color:rgba(255,255,255,.85);
+    font-size:16px;
+    margin-bottom:28px;
+    max-width:480px;
+  }
+  .btn-white{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:#fff;
+    color:var(--blue);
+    font-weight:700;
+    padding:13px 26px;
+    border-radius:30px;
+    font-size:14px;
+    border:none;
+    cursor:pointer;
+  }
+  .hero-card{
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:18px;
+    padding:32px;
+    max-width:330px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-card-icon{
+    width:52px;height:52px;
+    background:rgba(255,255,255,.25);
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    font-size:20px;
+    margin-bottom:18px;
+  }
+  .hero-card h3{
+    color:#fff;
+    font-size:20px;
+    margin-bottom:10px;
+  }
+  .hero-card p{
+    color:rgba(255,255,255,.85);
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  /* ---------- ABOUT PROJECT ---------- */
+  .about{
+    background:var(--bg-light);
+    padding:90px 0;
+  }
+  .about-inner{
+    display:flex;
+    align-items:center;
+    gap:60px;
+    flex-wrap:wrap;
+  }
+  .about-img{
+    flex:1 1 420px;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(20,30,80,.12);
+  }
+  .about-img img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+  }
+  .about-text{
+    flex:1 1 420px;
+  }
+  .eyebrow{
+    color:var(--blue);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.06em;
+    margin-bottom:12px;
+    display:block;
+  }
+  .about-text h2{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:20px;
+    line-height:1.25;
+  }
+  .about-text p{
+    color:var(--text-muted);
+    font-size:15px;
+    line-height:1.8;
+    margin-bottom:16px;
+  }
+
+  /* ---------- MISSION / VISION ---------- */
+  .mv-wrap{
+    background:var(--bg-light);
+    padding:0 0 90px;
+  }
+  .mv-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+  }
+  .mv-card{
+    background:#fff;
+    border-radius:16px;
+    padding:38px;
+    box-shadow:0 10px 30px rgba(20,30,80,.06);
+  }
+  .mv-card h3{
+    font-size:24px;
+    font-weight:800;
+    margin-bottom:12px;
+  }
+  .mv-card p{
+    color:var(--text-muted);
+    font-size:15px;
+  }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 55px;
+  }
+  .section-head .eyebrow{
+    text-align:center;
+  }
+  .section-head h2{
+    font-size:32px;
+    font-weight:800;
+  }
+
+  /* ---------- CORE FEATURES ---------- */
+  .features{
+    padding:90px 0;
+    background:#fff;
+  }
+  .features-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+  }
+  .feature-card{
+    background:#fff;
+    border:1px solid #eef0f6;
+    border-radius:16px;
+    padding:34px 22px;
+    text-align:center;
+    box-shadow:0 8px 24px rgba(20,30,80,.05);
+  }
+  .feature-icon{
+    width:56px;height:56px;
+    border-radius:14px;
+    background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    font-size:22px;
+    margin:0 auto 18px;
+  }
+  .feature-card h4{
+    font-size:16px;
+    font-weight:700;
+  }
+
+  /* ---------- WHY CHOOSE US ---------- */
+  .why{
+    background:var(--bg-light);
+    padding:90px 0;
+  }
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .why-item{
+    background:#fff;
+    border-radius:14px;
+    padding:26px 28px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-weight:700;
+    font-size:15px;
+    box-shadow:0 8px 24px rgba(20,30,80,.05);
+  }
+  .why-item i{
+    color:var(--green);
+    font-size:17px;
+  }
+
+  /* ---------- TECHNOLOGY ---------- */
+  .tech{
+    padding:90px 0;
+    background:#fff;
+  }
+  .tech-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:20px;
+  }
+  .tech-card{
+    background:#fff;
+    border:1px solid #eef0f6;
+    border-radius:14px;
+    padding:26px 10px;
+    text-align:center;
+    box-shadow:0 8px 24px rgba(20,30,80,.05);
+  }
+  .tech-card i, .tech-card span.icon{
+    font-size:26px;
+    display:block;
+    margin-bottom:10px;
+  }
+  .tech-card p{
+    font-weight:700;
+    font-size:13px;
+  }
+  .java{color:#e76f00;}
+  .spring{color:#6db33f;}
+  .thyme{color:#005f0f;}
+  .bootstrap{color:#7952b3;}
+  .mysql{color:#00618a;}
+  .fa-icon{color:#3d55f0;}
+
+  /* ---------- STATS BAR ---------- */
+  .stats{
+    background:var(--grad);
+    padding:55px 0;
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    text-align:center;
+  }
+  .stats-grid h3{
+    color:#fff;
+    font-size:34px;
+    font-weight:800;
+    margin-bottom:6px;
+  }
+  .stats-grid p{
+    color:rgba(255,255,255,.85);
+    font-size:13px;
+    font-weight:600;
+  }
+
+  /* ---------- BUILT FOR MODERN TEAMS ---------- */
+  .built{
+    background:#fff;
+    padding:0;
+    position:relative;
+  }
+  .built-card{
+    background:#fff;
+    max-width:820px;
+    margin:-40px auto 0;
+    border-radius:16px;
+    padding:45px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(20,30,80,.12);
+    position:relative;
+    z-index:2;
+  }
+  .built-card h3{
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:14px;
+  }
+  .built-card p{
+    color:var(--text-muted);
+    font-size:15px;
+    line-height:1.7;
+  }
+  .built-spacer{
+    height:90px;
+    background:#fff;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    position:relative;
+    padding:90px 0;
+    text-align:center;
+    overflow:hidden;
+  }
+  .cta::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:url('images/sl1.jpg');
+    background-size:cover;
+    background-position:center;
+  }
+  .cta::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(115deg, rgba(20,25,60,.72), rgba(80,40,180,.55));
+  }
+  .cta-inner{
+    position:relative;
+    z-index:2;
+  }
+  .cta h2{
+    color:#fff;
+    font-size:34px;
+    font-weight:800;
+    margin-bottom:12px;
+  }
+  .cta p{
+    color:rgba(255,255,255,.85);
+    margin-bottom:26px;
+    font-size:15px;
+  }
+  .cta-btns{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+  }
+  .btn-outline{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid rgba(255,255,255,.7);
+    color:#fff;
+    padding:12px 26px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:14px;
+  }
+
+  @media (max-width: 900px){
+    .features-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:1fr;}
+    .tech-grid{grid-template-columns:repeat(3,1fr);}
+    .mv-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr); row-gap:30px;}
+    .hero-left h1{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <span class="badge"><i class="fa-solid fa-id-badge"></i> Human Resource Management System</span>
+        <h1>About HR Synergy</h1>
+        <p>Smart Human Resource Management System for modern organizations.</p>
+        <button class="btn-white"><a class="mb-3 ms-5"  th:href="@{/contactus}">📩 Contact HR</a>
+        </button>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon"><i class="fa-solid fa-building-user"></i></div>
+        <h3>Digital HR Platform</h3>
+        <p>Manage employees, recruitment, leave, feedback and enquiries from one system.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PROJECT -->
+  <section class="about">
+    <div class="container about-inner">
+      <div class="about-img">
+        <img src="images/off2.jpg" alt="Team collaborating with sticky notes">
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">ABOUT PROJECT</span>
+        <h2>Modern HRMS for smart organizations</h2>
+        <p>HR Synergy is a modern Human Resource Management System designed to simplify and digitalize HR operations. It helps organizations manage employees, attendance, leave, payroll, recruitment, events, feedback and enquiries.</p>
+        <p>The system reduces manual paperwork, improves data accuracy, increases HR efficiency and provides a centralized platform for daily HR activities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION / VISION -->
+  <section class="mv-wrap">
+    <div class="container mv-grid">
+      <div class="mv-card">
+        <h3>Our Mission</h3>
+        <p>To simplify HR operations through digital automation.</p>
+      </div>
+      <div class="mv-card">
+        <h3>Our Vision</h3>
+        <p>To build a smart, secure and efficient HR management platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE FEATURES -->
+  <section class="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">CORE FEATURES</span>
+        <h2>Everything HR needs in one platform</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-address-card"></i></div>
+          <h4>Employee Management</h4>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <h4>Attendance Tracking</h4>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-file-signature"></i></div>
+          <h4>Leave Management</h4>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-money-check-dollar"></i></div>
+          <h4>Payroll Management</h4>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <h4>Recruitment Management</h4>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-calendar-days"></i></div>
+          <h4>Event Management</h4>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-comments"></i></div>
+          <h4>Feedback System</h4>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-circle-question"></i></div>
+          <h4>Enquiry Management</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">WHY CHOOSE US</span>
+        <h2>Built for speed, security and simplicity</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><i class="fa-solid fa-check"></i> Easy to Use</div>
+        <div class="why-item"><i class="fa-solid fa-lock"></i> Secure Login</div>
+        <div class="why-item"><i class="fa-solid fa-user-shield"></i> Role-Based Access</div>
+        <div class="why-item"><i class="fa-solid fa-chart-line"></i> Professional Dashboard</div>
+        <div class="why-item"><i class="fa-solid fa-bolt"></i> Fast HR Operations</div>
+        <div class="why-item"><i class="fa-solid fa-mobile-screen"></i> Responsive Design</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY USED -->
+  <section class="tech">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">TECHNOLOGY USED</span>
+        <h2>Powerful technologies behind HR Synergy</h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card"><i class="fa-brands fa-java java"></i><p>Java</p></div>
+        <div class="tech-card"><i class="fa-solid fa-leaf spring"></i><p>Spring Boot</p></div>
+        <div class="tech-card"><i class="fa-solid fa-code thyme"></i><p>Thymeleaf</p></div>
+        <div class="tech-card"><i class="fa-brands fa-bootstrap bootstrap"></i><p>Bootstrap 5</p></div>
+        <div class="tech-card"><i class="fa-solid fa-database mysql"></i><p>MySQL</p></div>
+        <div class="tech-card"><i class="fa-brands fa-font-awesome fa-icon"></i><p>Font Awesome</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div>
+        <h3>100%</h3>
+        <p>Digital HR Process</p>
+      </div>
+      <div>
+        <h3>24/7</h3>
+        <p>Employee Access</p>
+      </div>
+      <div>
+        <h3>Secure</h3>
+        <p>Role-Based Login</p>
+      </div>
+      <div>
+        <h3>Easy</h3>
+        <p>HR Management</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILT FOR MODERN HR TEAMS -->
+  <section class="built">
+    <div class="built-card">
+      <h3>Built for Modern HR Teams</h3>
+      <p>HR Synergy is designed for organizations that want to manage human resources with accuracy, transparency and digital efficiency.</p>
+    </div>
+    <div class="built-spacer"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>Ready to Manage HR Smarter?</h2>
+      <p>Start using HR Synergy and transform your HR operations today.</p>
+      <div class="cta-btns">
+      <button class="btn btn-sm text-light" style="height:70px; width:400px; margin-left:100px;"><a class="btn-primary text-light"  th:href="@{/registration}">👤 Register</a></button>    
+                    <button class="btn btn-sm text-light" style="height:70px; width:400px;"><a class="btn-secondary on-light text-light" th:href="@{/contactus}">📩 Contact HR</a></button>
+              </div>
+    </div>
+  </section>
+
+
+
+</main>
+</body>
+</html>

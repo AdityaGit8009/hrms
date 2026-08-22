@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base::layout(~{::main})}">
+
+<!-- ============================================================
+     HR Synergy — Landing Page Content
+     NOTE: Header/Navbar and Footer are provided by base.html.
+     This file only contains the in-between page sections.
+     ============================================================ -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<body>
+<main>
+<style>
+  /* ---------- Scoped resets ---------- */
+  .hrs-page * { box-sizing: border-box; }
+  .hrs-page {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color: #1f2430;
+    line-height: 1.5;
+    background: #ffffff;
+  }
+  .hrs-page a { text-decoration: none; }
+  .hrs-page ul { list-style: none; margin: 0; padding: 0; }
+  .hrs-page img { max-width: 100%; display: block; }
+
+  .hrs-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Reusable bits ---------- */
+  .hrs-eyebrow {
+    display: inline-block;
+    background: #e7edff;
+    color: #3357e5;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  .hrs-btn {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 13px 26px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .hrs-btn-primary {
+    background: linear-gradient(135deg, #2f5cf6, #3f3cf0);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(47,92,246,0.28);
+  }
+  .hrs-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(47,92,246,0.36); }
+  .hrs-btn-outline {
+    background: #fff;
+    color: #2f5cf6;
+    border-color: #dbe2f5;
+  }
+  .hrs-btn-outline:hover { border-color: #2f5cf6; }
+  .hrs-btn-white {
+    background: #fff;
+    color: #3f3cf0;
+  }
+  .hrs-btn-white:hover { transform: translateY(-2px); }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hrs-hero {
+    background: linear-gradient(180deg, #eef3ff 0%, #f7f9ff 55%, #ffffff 100%);
+    padding: 70px 0 60px;
+  }
+  .hrs-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .hrs-hero h1 {
+    font-size: 46px;
+    line-height: 1.15;
+    font-weight: 800;
+    margin: 0 0 20px;
+    color: #12172b;
+  }
+  .hrs-hero p {
+    font-size: 16px;
+    color: #5c6478;
+    max-width: 480px;
+    margin: 0 0 28px;
+  }
+  .hrs-hero-actions { display: flex; gap: 14px; }
+
+  .hrs-hero-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 20px 45px rgba(30,45,110,0.12);
+  }
+  .hrs-hero-banner {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: #dfe6ef;
+    min-height: 230px;
+    display: flex;
+    align-items: center;
+  }
+  .hrs-hero-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    opacity: 0.95;
+  }
+  .hrs-hero-banner-text {
+    position: relative;
+    z-index: 2;
+    padding: 26px 28px;
+    max-width: 60%;
+  }
+  .hrs-hero-banner-text h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: #12172b;
+  }
+  .hrs-hero-banner-text .hrs-tag {
+    color: #e8462b;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* ============================================================
+     STATS STRIP
+     ============================================================ */
+  .hrs-stats {
+    padding: 55px 0;
+    background: #fff;
+  }
+  .hrs-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .hrs-stat-card {
+    background: #fff;
+    border: 1px solid #eef0f5;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(20,30,70,0.06);
+  }
+  .hrs-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f6bfb, #6d4ef0);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin: 0 auto 14px;
+  }
+  .hrs-stat-card h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 4px;
+    color: #12172b;
+  }
+  .hrs-stat-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #767e91;
+  }
+
+  /* ============================================================
+     ABOUT / PLATFORM
+     ============================================================ */
+  .hrs-about {
+    background: #f4f6fb;
+    padding: 70px 0;
+  }
+  .hrs-about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .hrs-about-img {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(20,30,70,0.12);
+  }
+  .hrs-about-img img { width: 100%; height: 230px; object-fit: cover; }
+  .hrs-about h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 14px;
+    color: #12172b;
+  }
+  .hrs-about > div > p.hrs-about-desc {
+    color: #5c6478;
+    font-size: 15px;
+    margin: 0 0 26px;
+    max-width: 540px;
+  }
+  .hrs-check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .hrs-check-item {
+    background: #fff;
+    border: 1px solid #e9ecf4;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #2a3145;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hrs-check-item i { color: #2f5cf6; }
+
+  /* ============================================================
+     FEATURES
+     ============================================================ */
+  .hrs-features {
+    padding: 75px 0;
+    text-align: center;
+    background: #fff;
+  }
+  .hrs-section-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: #12172b;
+  }
+  .hrs-section-sub {
+    color: #767e91;
+    font-size: 15px;
+    margin: 0 0 44px;
+  }
+  .hrs-features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: left;
+  }
+  .hrs-feature-card {
+    background: #fff;
+    border: 1px solid #eef0f5;
+    border-radius: 14px;
+    padding: 30px 22px;
+    box-shadow: 0 10px 30px rgba(20,30,70,0.06);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .hrs-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(20,30,70,0.12);
+  }
+  .hrs-feature-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f6bfb, #6d4ef0);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  .hrs-feature-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #12172b;
+  }
+  .hrs-feature-card p {
+    font-size: 14px;
+    color: #767e91;
+    margin: 0;
+  }
+
+  /* ============================================================
+     EMPLOYEE BENEFITS BANNER
+     ============================================================ */
+  .hrs-benefits {
+    padding: 0 0 80px;
+    background: #fff;
+  }
+  .hrs-benefits-inner {
+    background: linear-gradient(120deg, #2f5cf6, #6a3ce8);
+    border-radius: 22px;
+    padding: 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    color: #fff;
+  }
+  .hrs-benefits-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .hrs-benefits h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 14px;
+  }
+  .hrs-benefits p {
+    font-size: 15px;
+    opacity: 0.92;
+    max-width: 440px;
+    margin: 0 0 26px;
+  }
+  .hrs-benefits-img {
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .hrs-benefits-img img {
+    border-radius: 8px;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+  }
+
+  /* ============================================================
+     WORKFLOW
+     ============================================================ */
+  .hrs-workflow {
+    padding: 75px 0;
+    text-align: center;
+    background: #fff;
+  }
+  .hrs-workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: left;
+  }
+  .hrs-workflow-card {
+    background: #fff;
+    border-left: 4px solid #2f5cf6;
+    border-radius: 10px;
+    padding: 28px 26px;
+    box-shadow: 0 10px 30px rgba(20,30,70,0.06);
+  }
+  .hrs-workflow-num {
+    font-size: 34px;
+    font-weight: 800;
+    color: #c7d1f5;
+    margin: 0 0 10px;
+  }
+  .hrs-workflow-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #12172b;
+  }
+  .hrs-workflow-card p {
+    font-size: 14px;
+    color: #767e91;
+    margin: 0;
+  }
+
+  /* ============================================================
+     GALLERY
+     ============================================================ */
+  .hrs-gallery {
+    padding: 70px 0 85px;
+    text-align: center;
+    background: #f4f6fb;
+  }
+  .hrs-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .hrs-gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(20,30,70,0.1);
+    background: #dfe6ef;
+  }
+  .hrs-gallery-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+
+  /* ============================================================
+     FINAL CTA
+     ============================================================ */
+  .hrs-cta {
+    padding: 0 0 80px;
+    background: #f4f6fb;
+  }
+  .hrs-cta-inner {
+    background: linear-gradient(120deg, #2f5cf6, #6a3ce8);
+    border-radius: 22px;
+    padding: 55px 30px;
+    text-align: center;
+    color: #fff;
+  }
+  .hrs-cta-inner h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+  .hrs-cta-inner p {
+    font-size: 15px;
+    opacity: 0.9;
+    margin: 0 0 26px;
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 900px) {
+    .hrs-hero-grid,
+    .hrs-about-grid,
+    .hrs-benefits-inner { grid-template-columns: 1fr; }
+    .hrs-stats-grid,
+    .hrs-features-grid { grid-template-columns: repeat(2, 1fr); }
+    .hrs-workflow-grid,
+    .hrs-gallery-grid { grid-template-columns: 1fr; }
+    .hrs-check-grid { grid-template-columns: 1fr; }
+    .hrs-hero h1 { font-size: 34px; }
+  }
+</style>
+
+<div class="hrs-page">
+
+  <!-- ================= HERO ================= -->
+  <section class="hrs-hero">
+    <div class="hrs-container hrs-hero-grid">
+      <div>
+        <span class="hrs-eyebrow">Modern HRMS Solution</span>
+        <h1>Manage Your Human Resources Smarter</h1>
+        <p>HR Synergy is a smart Human Resource Management System for employee management, attendance, leave, payroll, recruitment, feedback and performance tracking.</p>
+        <div class="hrs-hero-actions">
+          <a href="#" class="hrs-btn hrs-btn-primary">Login Now</a>
+          <a href="#" class="hrs-btn hrs-btn-outline">View Jobs</a>
+        </div>
+      </div>
+      <div class="hrs-hero-card">
+        <div class="hrs-hero-banner">
+          <!-- Apni image ka path yahan daal do -->
+          <img src="images/hrms-banner.jpeg" alt="HR professionals">
+          <div class="hrs-hero-banner-text">
+            <h3>Human Resource Management System (HRMS)</h3>
+            <div class="hrs-tag">Platform for real growth</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="hrs-stats">
+    <div class="hrs-container hrs-stats-grid">
+      <div class="hrs-stat-card">
+        <div class="hrs-stat-icon"><i class="fa-solid fa-desktop"></i></div>
+        <h3>100%</h3>
+        <p>Digital Process</p>
+      </div>
+      <div class="hrs-stat-card">
+        <div class="hrs-stat-icon"><i class="fa-regular fa-clock"></i></div>
+        <h3>24/7</h3>
+        <p>Employee Access</p>
+      </div>
+      <div class="hrs-stat-card">
+        <div class="hrs-stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Secure</h3>
+        <p>Role Login</p>
+      </div>
+      <div class="hrs-stat-card">
+        <div class="hrs-stat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+        <h3>Easy</h3>
+        <p>HR Control</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="hrs-about">
+    <div class="hrs-container hrs-about-grid">
+      <div class="hrs-about-img">
+        <!-- Apni image ka path yahan daal do -->
+        <img src=images/corporate.jpeg alt="Team meeting">
+      </div>
+      <div>
+        <span class="hrs-eyebrow">About HR Synergy</span>
+        <h2>Complete HR Management Platform</h2>
+        <p class="hrs-about-desc">HR Synergy helps organizations reduce manual work and manage HR operations through a centralized, secure and user-friendly platform.</p>
+        <div class="hrs-check-grid">
+          <div class="hrs-check-item"><i class="fa-solid fa-check"></i> Employee Management</div>
+          <div class="hrs-check-item"><i class="fa-solid fa-check"></i> Attendance Tracking</div>
+          <div class="hrs-check-item"><i class="fa-solid fa-check"></i> Leave Management</div>
+          <div class="hrs-check-item"><i class="fa-solid fa-check"></i> Payroll System</div>
+          <div class="hrs-check-item"><i class="fa-solid fa-check"></i> Recruitment Module</div>
+          <div class="hrs-check-item"><i class="fa-solid fa-check"></i> Feedback System</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="hrs-features">
+    <div class="hrs-container">
+      <span class="hrs-eyebrow">HRMS Modules</span>
+      <h2 class="hrs-section-title">Powerful Features</h2>
+      <p class="hrs-section-sub">All important HR operations in one digital platform.</p>
+      <div class="hrs-features-grid">
+        <div class="hrs-feature-card">
+          <div class="hrs-feature-icon"><i class="fa-solid fa-user"></i></div>
+          <h3>Employee Management</h3>
+          <p>Manage employee records, profile and departments.</p>
+        </div>
+        <div class="hrs-feature-card">
+          <div class="hrs-feature-icon"><i class="fa-regular fa-calendar-check"></i></div>
+          <h3>Attendance</h3>
+          <p>Track daily attendance and working records.</p>
+        </div>
+        <div class="hrs-feature-card">
+          <div class="hrs-feature-icon"><i class="fa-solid fa-plane"></i></div>
+          <h3>Leave Management</h3>
+          <p>Apply, approve and manage employee leaves.</p>
+        </div>
+        <div class="hrs-feature-card">
+          <div class="hrs-feature-icon"><i class="fa-solid fa-money-check-dollar"></i></div>
+          <h3>Payroll</h3>
+          <p>Manage salary and payroll records professionally.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EMPLOYEE BENEFITS ================= -->
+  <section class="hrs-benefits">
+    <div class="hrs-container">
+      <div class="hrs-benefits-inner">
+        <div>
+          <span class="hrs-benefits-tag">Employee Benefits</span>
+          <h2>Better Employee Experience</h2>
+          <p>Provide organized HR services, employee support, benefit details and a smooth digital experience.</p>
+          <a href="#" class="hrs-btn hrs-btn-white">Explore Dashboard</a>
+        </div>
+        <div class="hrs-benefits-img">
+          <!-- Apni image ka path yahan daal do -->
+          <img src="images/employee-benefits.jpeg"  alt="Employee benefits">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORKFLOW ================= -->
+  <section class="hrs-workflow">
+    <div class="hrs-container">
+      <span class="hrs-eyebrow">Workflow</span>
+      <h2 class="hrs-section-title">How HR Synergy Works</h2>
+      <div class="hrs-workflow-grid" style="margin-top: 44px;">
+        <div class="hrs-workflow-card">
+          <div class="hrs-workflow-num">01</div>
+          <h3>Admin Setup</h3>
+          <p>Admin adds employees, departments, salary and login credentials.</p>
+        </div>
+        <div class="hrs-workflow-card">
+          <div class="hrs-workflow-num">02</div>
+          <h3>Employee Login</h3>
+          <p>Employees login to view profile, apply leave and give feedback.</p>
+        </div>
+        <div class="hrs-workflow-card">
+          <div class="hrs-workflow-num">03</div>
+          <h3>HR Monitoring</h3>
+          <p>Admin manages requests, employee data and reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="hrs-gallery">
+    <div class="hrs-container">
+      <span class="hrs-eyebrow">Gallery</span>
+      <h2 class="hrs-section-title">HRMS Visuals</h2>
+      <div class="hrs-gallery-grid" style="margin-top: 34px;">
+        <div class="hrs-gallery-item">
+          <!-- Apni image ka path yahan daal do -->
+          <img src="images/corporate.jpeg" alt="Team at office">
+        </div>
+        <div class="hrs-gallery-item">
+          <img src="images/hrms-banner.jpeg" alt="HR platform">
+        </div>
+        <div class="hrs-gallery-item">
+          <img src="images/support.jpeg" alt="Team silhouette">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="hrs-cta">
+    <div class="hrs-container">
+      <div class="hrs-cta-inner">
+        <h2>Start Managing HR Smarter</h2>
+        <p>Login to access HR Synergy dashboard and manage your HR operations.</p>
+        <a href="#" class="hrs-btn hrs-btn-white">Login Now</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</main>
+</body>
+</html>

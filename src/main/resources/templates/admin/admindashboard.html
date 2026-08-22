@@ -1,0 +1,100 @@
+<html lang="en" th:replace="~{admin/adminbase :: layout(~{::main})}">
+<head></head>
+<body>
+<main>
+	<div class="hrs-dash">
+
+		<div class="hrs-header">
+			<p class="hrs-eyebrow">HR Synergy · Admin Control Center</p>
+			<h1 class="hrs-title">Dashboard Overview</h1>
+			<p class="hrs-subtitle">A live snapshot of people, postings, and platform activity.</p>
+		</div>
+
+		<div class="container-fluid">
+
+			<h4 class="hrs-section-label">Platform</h4>
+			<div class="row hrs-row">
+				<div class="col-sm-4">
+					<div class="hrs-card deep">
+						<h4 class="hrs-label">Total Users</h4>
+						<h1 th:text="${usercounter}" class="hrs-value"></h1>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="hrs-card mid">
+						<h4 class="hrs-label">Total Posted Jobs</h4>
+						<h1 th:text="${jobcounter}" class="hrs-value"></h1>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="hrs-card sky">
+						<h4 class="hrs-label">Total Enquiry</h4>
+						<h1 th:text="${enqcounter}" class="hrs-value"></h1>
+					</div>
+				</div>
+			</div>
+
+			<h4 class="hrs-section-label">Engagement</h4>
+			<div class="row hrs-row">
+				<div class="col-sm-4">
+					<div class="hrs-card deep">
+						<h4 class="hrs-label">Total Applied Job</h4>
+						<h1 th:text="${ajcounter}" class="hrs-value"></h1>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="hrs-card mid">
+						<h4 class="hrs-label">Total Feedback</h4>
+						<h1 th:text="${feedcounter}" class="hrs-value"></h1>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="hrs-card sky">
+						<h4 class="hrs-label">Total Complaint</h4>
+						<h1 th:text="${compcounter}" class="hrs-value"></h1>
+					</div>
+				</div>
+			</div>
+
+			<!-- ===== Charts (image based via QuickChart, no JS needed) ===== -->
+			<h4 class="hrs-section-label">Analytics</h4>
+			<div class="row hrs-row hrs-chart-row">
+				<div class="col-sm-8">
+					<div class="hrs-panel">
+						<h4 class="hrs-panel-title">Overall Metrics Comparison</h4>
+						<img class="hrs-chart-img"
+							th:src="|https://quickchart.io/chart?c={type:'bar',data:{labels:['Users','Jobs','Enquiry','Applied','Feedback','Complaint'],datasets:[{label:'Count',data:[${usercounter},${jobcounter},${enqcounter},${ajcounter},${feedcounter},${compcounter}],backgroundColor:['%230B2E6B','%232563EB','%234F9CF9','%230B2E6B','%232563EB','%234F9CF9']}]},options:{plugins:{legend:{display:false}}}}&width=600&height=320&backgroundColor=white|"
+							alt="Overall metrics bar chart" />
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="hrs-panel">
+						<h4 class="hrs-panel-title">Engagement Split</h4>
+						<img class="hrs-chart-img"
+							th:src="|https://quickchart.io/chart?c={type:'doughnut',data:{labels:['Applied','Feedback','Complaint'],datasets:[{data:[${ajcounter},${feedcounter},${compcounter}],backgroundColor:['%230B2E6B','%232563EB','%234F9CF9']}]},options:{plugins:{legend:{position:'bottom'}}}}&width=320&height=320&backgroundColor=white|"
+							alt="Engagement split doughnut chart" />
+					</div>
+				</div>
+			</div>
+
+			<!-- ===== Quick Actions ===== -->
+			<div class="row hrs-row hrs-bottom-row">
+				<div class="col-sm-12">
+					<div class="hrs-panel">
+						<h4 class="hrs-panel-title">Quick Actions</h4>
+						<div class="hrs-actions">
+							<a class="hrs-action-btn" href="#"><span class="hrs-action-dot deep"></span>Manage Job Seekers</a>
+							<a class="hrs-action-btn" href="#"><span class="hrs-action-dot mid"></span>Manage Jobs</a>
+							<a class="hrs-action-btn" href="#"><span class="hrs-action-dot sky"></span>View Enquiries</a>
+							<a class="hrs-action-btn" href="#"><span class="hrs-action-dot deep"></span>View Feedback</a>
+							<a class="hrs-action-btn" href="#"><span class="hrs-action-dot mid"></span>View Complaints</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</main>
+</body>
+</html>

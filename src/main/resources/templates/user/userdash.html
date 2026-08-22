@@ -1,0 +1,526 @@
+<html lang="en" th:replace="~{user/userbase :: layout(~{::main})}">
+<body>
+ <main>
+ <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Candidate Dashboard — Main Content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --blue:#3B7DFF;
+    --blue-dark:#2A5FE0;
+    --indigo:#5B3FF0;
+    --purple:#8B5CF6;
+    --orange:#F5A623;
+    --green:#22C55E;
+    --teal:#14B8A6;
+    --red:#EF4444;
+    --ink:#101828;
+    --muted:#667085;
+    --line:#E7EAF0;
+    --bg:#F3F5F9;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{ font-family:'Poppins', sans-serif; }
+
+  .main{
+    max-width:1250px;
+    margin:0 auto;
+    padding:28px 24px 60px;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .topbar h1{ font-size:1.3rem; font-weight:700; }
+  .topbar p{ color:var(--muted); font-size:.88rem; margin-top:2px; }
+  .topbar-right{ display:flex; align-items:center; gap:14px; }
+  .icon-btn{
+    width:40px; height:40px; border-radius:50%;
+    background:#F1F3F8; display:flex; align-items:center; justify-content:center;
+    color:var(--muted); font-size:.95rem; position:relative; cursor:pointer;
+  }
+  .icon-btn::after{
+    content:''; position:absolute; top:8px; right:9px;
+    width:7px; height:7px; border-radius:50%; background:var(--red);
+    border:1.5px solid #fff;
+  }
+  .user-chip{ display:flex; align-items:center; gap:10px; }
+  .avatar-sm{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--indigo); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:1rem;
+  }
+  .user-chip span{ font-weight:600; font-size:.92rem; }
+
+  /* ---------- Hero banner ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    border-radius:18px;
+    padding:34px 36px;
+    background:linear-gradient(120deg, #5B3FF0 0%, #3B63F0 55%, #3B7DFF 100%);
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .hero::before, .hero::after{
+    content:'';
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+  }
+  .hero::before{ width:280px; height:280px; top:-120px; right:120px; }
+  .hero::after{ width:180px; height:180px; bottom:-90px; right:-30px; background:rgba(255,255,255,.06); }
+
+  .hero-left{ max-width:640px; position:relative; z-index:1; }
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,.18);
+    padding:6px 14px; border-radius:999px;
+    font-size:.78rem; font-weight:600; margin-bottom:16px;
+  }
+  .hero-left h2{ font-size:2rem; line-height:1.2; font-weight:700; margin-bottom:14px; }
+  .hero-left p{ font-size:.95rem; opacity:.92; line-height:1.55; margin-bottom:22px; max-width:560px; }
+  .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+  .btn{
+    border:none; border-radius:10px; padding:12px 20px;
+    font-size:.9rem; font-weight:600; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Inter', sans-serif;
+  }
+  .btn-white{ background:#fff; color:var(--indigo); }
+  .btn-ghost{ background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.4); }
+
+  .hero-right{
+    position:relative; z-index:1;
+    display:flex; flex-direction:column; gap:14px;
+    min-width:210px;
+  }
+  .hero-stat{
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:12px;
+    padding:12px 16px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero-stat .ic{
+    width:38px; height:38px; border-radius:10px;
+    background:rgba(255,255,255,.18);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1rem;
+  }
+  .hero-stat strong{ display:block; font-size:.88rem; font-weight:700; }
+  .hero-stat span{ display:block; font-size:.75rem; opacity:.85; }
+
+  /* ---------- Stat cards ---------- */
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:18px;
+  }
+  .stat-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .stat-ic{
+    width:48px; height:48px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:1.15rem; flex-shrink:0;
+  }
+  .stat-ic.blue{ background:var(--blue); }
+  .stat-ic.orange{ background:var(--orange); }
+  .stat-ic.green{ background:var(--green); }
+  .stat-ic.purple{ background:var(--purple); }
+  .stat-card h4{ font-size:.98rem; font-weight:700; }
+  .stat-card p{ font-size:.8rem; color:var(--muted); margin-top:2px; }
+
+  /* ---------- Section heading ---------- */
+  .section-title{
+    display:flex; align-items:center; gap:10px;
+    font-size:1.15rem; font-weight:700;
+    padding-left:2px;
+  }
+  .section-title i{ color:var(--indigo); }
+  .section-title .bar{
+    width:4px; height:20px; background:var(--indigo); border-radius:4px;
+  }
+
+  /* ---------- Quick actions ---------- */
+  .qa-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:18px;
+  }
+  .qa-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px 22px;
+    text-align:center;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .qa-ic{
+    width:58px; height:58px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:1.4rem; margin-bottom:16px;
+  }
+  .qa-ic.blue{ background:var(--blue); }
+  .qa-ic.orange{ background:var(--orange); }
+  .qa-ic.teal{ background:var(--teal); }
+  .qa-ic.purple{ background:var(--purple); }
+  .qa-ic.indigo{ background:var(--indigo); }
+  .qa-ic.red{ background:var(--red); }
+
+  .qa-card h4{ font-size:1.02rem; font-weight:700; margin-bottom:8px; }
+  .qa-card p{ font-size:.82rem; color:var(--muted); line-height:1.5; margin-bottom:20px; min-height:42px; }
+  .qa-btn{
+    width:100%; border:none; border-radius:10px; padding:11px;
+    font-weight:600; font-size:.86rem; color:#fff; cursor:pointer;
+    font-family:'Inter', sans-serif;
+  }
+  .qa-btn.blue{ background:var(--blue); }
+  .qa-btn.orange{ background:var(--orange); }
+  .qa-btn.teal{ background:var(--teal); }
+  .qa-btn.purple{ background:var(--purple); }
+  .qa-btn.indigo{ background:var(--indigo); }
+  .qa-btn.red{ background:var(--red); }
+
+  /* ---------- Lower grid: progress + tips ---------- */
+  .lower-grid{
+    display:grid;
+    grid-template-columns:2.1fr 1fr;
+    gap:18px;
+    align-items:start;
+  }
+  .panel{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px;
+  }
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:22px; flex-wrap:wrap; gap:8px;
+  }
+  .panel-head h3{ display:flex; align-items:center; gap:9px; font-size:1.05rem; font-weight:700; }
+  .panel-head h3 i{ color:var(--indigo); }
+  .panel-head span{ font-size:.78rem; color:var(--muted); }
+
+  /* progress timeline */
+  .timeline{ display:flex; align-items:flex-start; justify-content:space-between; position:relative; padding:0 6px; }
+  .timeline::before{
+    content:''; position:absolute; top:22px; left:38px; right:38px;
+    height:2px; background:var(--line); z-index:0;
+  }
+  .t-step{ display:flex; flex-direction:column; align-items:center; gap:10px; width:76px; position:relative; z-index:1; }
+  .t-dot{
+    width:44px; height:44px; border-radius:50%;
+    background:#EEF1F6; color:#98A2B3;
+    display:flex; align-items:center; justify-content:center; font-size:1rem;
+    border:3px solid var(--bg);
+  }
+  .t-step.active .t-dot{ background:var(--indigo); color:#fff; }
+  .t-step span{ font-size:.76rem; text-align:center; color:var(--muted); font-weight:600; line-height:1.3; }
+  .t-step.active span{ color:var(--indigo); }
+
+  /* career tips */
+  .tip-list{ list-style:none; display:flex; flex-direction:column; gap:16px; }
+  .tip-list li{ display:flex; align-items:flex-start; gap:10px; font-size:.86rem; color:#344054; }
+  .tip-list i{ color:var(--green); margin-top:2px; }
+
+  /* recent activity + support */
+  .lower-grid2{
+    display:grid;
+    grid-template-columns:2.1fr 1fr;
+    gap:18px;
+  }
+  .activity-list{ display:flex; flex-direction:column; gap:18px; }
+  .activity-item{ display:flex; align-items:flex-start; gap:14px; }
+  .act-ic{
+    width:40px; height:40px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:.95rem; flex-shrink:0;
+  }
+  .act-ic.blue{ background:var(--blue); }
+  .act-ic.orange{ background:var(--orange); }
+  .act-ic.purple{ background:var(--purple); }
+  .activity-item h5{ font-size:.9rem; font-weight:700; margin-bottom:2px; }
+  .activity-item p{ font-size:.8rem; color:var(--muted); }
+
+  .support-card{
+    background:linear-gradient(135deg, #5B3FF0, #3B7DFF);
+    border-radius:14px;
+    padding:26px;
+    color:#fff;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .support-ic{
+    width:46px; height:46px; border-radius:12px;
+    background:rgba(255,255,255,.18);
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  }
+  .support-card h4{ font-size:1.05rem; font-weight:700; }
+  .support-card p{ font-size:.83rem; opacity:.9; }
+  .support-list{ list-style:none; display:flex; flex-direction:column; gap:10px; font-size:.85rem; }
+  .support-list li{ display:flex; align-items:center; gap:10px; opacity:.95; }
+  .support-list i{ width:16px; }
+  .support-card .btn-white{ margin-top:6px; justify-content:center; color:var(--indigo); }
+
+  @media (max-width: 980px){
+    .stat-grid{ grid-template-columns:repeat(2,1fr); }
+    .qa-grid{ grid-template-columns:repeat(2,1fr); }
+    .lower-grid, .lower-grid2{ grid-template-columns:1fr; }
+    .hero{ flex-direction:column; }
+  }
+  @media (max-width: 560px){
+    .stat-grid{ grid-template-columns:1fr; }
+    .qa-grid{ grid-template-columns:1fr; }
+    .hero-left h2{ font-size:1.5rem; }
+  }
+</style>
+
+
+
+<div class="main">
+
+  <!-- Page title bar -->
+  <div class="topbar">
+    <div>
+      <h1>Candidate Dashboard</h1>
+      <p>Manage your career journey</p>
+    </div>
+    <div class="topbar-right">
+      <div class="icon-btn"><i class="fa-regular fa-bell"></i></div>
+      <div class="user-chip">
+        <div class="avatar-sm"><i class="fa-solid fa-user"></i></div>
+        <span>Welcome Candidate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero banner -->
+  <div class="hero">
+    <div class="hero-left">
+      <span class="badge"><i class="fa-solid fa-star"></i> Career Portal</span>
+      <h2>Welcome to HR Synergy<br>Career Portal</h2>
+      <p>Explore job opportunities, manage your profile, update your resume, and track all your applications from one dashboard.</p>
+      <div class="hero-actions">
+        <button class="btn btn-white"><i class="fa-solid fa-briefcase"></i> Browse Jobs</button>
+        <button class="btn btn-ghost"><i class="fa-regular fa-file-lines"></i> My Applications</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="ic"><i class="fa-solid fa-rocket"></i></div>
+        <div>
+          <strong>Career Growth</strong>
+          <span>Track your journey</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="ic"><i class="fa-solid fa-check-double"></i></div>
+        <div>
+          <strong>Applications</strong>
+          <span>Manage with ease</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-ic blue"><i class="fa-solid fa-briefcase"></i></div>
+      <div>
+        <h4>Available Jobs</h4>
+        <p>Browse open positions</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ic orange"><i class="fa-solid fa-clipboard-check"></i></div>
+      <div>
+        <h4>Applications Submitted</h4>
+        <p>Track your submissions</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ic green"><i class="fa-solid fa-user-check"></i></div>
+      <div>
+        <h4>Active Profile Status</h4>
+        <p>Your profile is live</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ic purple"><i class="fa-solid fa-file-circle-check"></i></div>
+      <div>
+        <h4>Resume Status</h4>
+        <p>Ready to apply</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-title"><span class="bar"></span><i class="fa-solid fa-layer-group"></i> Quick Actions</div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-ic blue"><i class="fa-solid fa-briefcase"></i></div>
+      <h4>Available Jobs</h4>
+      <p>Explore current vacancies and apply for suitable positions.</p>
+      <button class="qa-btn blue">View Jobs</button>
+    </div>
+    <div class="qa-card">
+      <div class="qa-ic orange"><i class="fa-solid fa-clipboard-list"></i></div>
+      <h4>My Applications</h4>
+      <p>Track your submitted applications and recruitment status.</p>
+      <button class="qa-btn orange">View Applications</button>
+    </div>
+    <div class="qa-card">
+      <div class="qa-ic teal"><i class="fa-solid fa-id-card"></i></div>
+      <h4>My Profile</h4>
+      <p>View your personal details, qualifications, experience, skills, and resume.</p>
+      <button class="qa-btn teal">View Profile</button>
+    </div>
+    <div class="qa-card">
+      <div class="qa-ic purple"><i class="fa-solid fa-user-pen"></i></div>
+      <h4>Edit Profile</h4>
+      <p>Update your personal details, contact information, qualification, experience, and skills.</p>
+      <button class="qa-btn purple">Edit Profile</button>
+    </div>
+    <div class="qa-card">
+      <div class="qa-ic indigo"><i class="fa-solid fa-key"></i></div>
+      <h4>Change Password</h4>
+      <p>Improve account security by changing your password.</p>
+      <button class="qa-btn indigo">Change Password</button>
+    </div>
+    <div class="qa-card">
+      <div class="qa-ic red"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <h4>Logout</h4>
+      <p>Securely end the current candidate session.</p>
+      <button class="qa-btn red">Logout</button>
+    </div>
+  </div>
+
+  <!-- Application Progress + Career Tips -->
+  <div class="lower-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-diagram-project"></i> Application Progress</h3>
+        <span>Typical recruitment stages</span>
+      </div>
+      <div class="timeline">
+        <div class="t-step active">
+          <div class="t-dot"><i class="fa-solid fa-paper-plane"></i></div>
+          <span>Application Submitted</span>
+        </div>
+        <div class="t-step">
+          <div class="t-dot"><i class="fa-regular fa-circle"></i></div>
+          <span>Resume Review</span>
+        </div>
+        <div class="t-step">
+          <div class="t-dot"><i class="fa-regular fa-star"></i></div>
+          <span>Shortlisted</span>
+        </div>
+        <div class="t-step">
+          <div class="t-dot"><i class="fa-regular fa-comments"></i></div>
+          <span>Interview</span>
+        </div>
+        <div class="t-step">
+          <div class="t-dot"><i class="fa-solid fa-headset"></i></div>
+          <span>Hired</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3><i class="fa-regular fa-lightbulb"></i> Career Tips</h3>
+      </div>
+      <ul class="tip-list">
+        <li><i class="fa-solid fa-circle-check"></i> Keep your resume updated</li>
+        <li><i class="fa-solid fa-circle-check"></i> Complete your profile fully</li>
+        <li><i class="fa-solid fa-circle-check"></i> Apply for suitable roles only</li>
+        <li><i class="fa-solid fa-circle-check"></i> Prepare for technical interviews</li>
+        <li><i class="fa-solid fa-circle-check"></i> Check application status regularly</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Recent Activity + Recruitment Support -->
+  <div class="lower-grid2">
+    <div class="panel">
+      <div class="panel-head">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</h3>
+      </div>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="act-ic blue"><i class="fa-regular fa-eye"></i></div>
+          <div>
+            <h5>Profile Viewed</h5>
+            <p>Your profile was recently viewed by a recruiter</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="act-ic orange"><i class="fa-solid fa-paper-plane"></i></div>
+          <div>
+            <h5>Application Submitted</h5>
+            <p>You have submitted job applications</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="act-ic purple"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <h5>New Jobs Posted</h5>
+            <p>New positions are available — browse now</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="support-card">
+      <div class="support-ic"><i class="fa-solid fa-headset"></i></div>
+      <h4>Recruitment Support</h4>
+      <p>Need help with your application or profile?</p>
+      <ul class="support-list">
+        <li><i class="fa-regular fa-envelope"></i> support@hrsynergy.com</li>
+        <li><i class="fa-solid fa-phone"></i> +91-XXXXX-XXXXX</li>
+        <li><i class="fa-regular fa-clock"></i> Mon–Fri, 9 AM – 6 PM</li>
+      </ul>
+      <button class="btn btn-white"><i class="fa-solid fa-briefcase"></i> Browse Jobs</button>
+    </div>
+  </div>
+
+</div>
+
+
+ 	
+ </main>
+</body>
+</html>
