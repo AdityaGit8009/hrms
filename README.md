@@ -112,21 +112,9 @@ git clone https://github.com/AdityaGit8009/hrms.git
 cd hrms
 ```
 
-### 3. Configure the Database
+### 3. Configure the database
 
-Create a MySQL database for the project.
-
-Then configure your database connection inside your Spring Boot configuration file.
-
-Example:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/hrms
-spring.datasource.username=your_username
-spring.datasource.password=your_password
-```
-
-Do not commit real database passwords or other sensitive credentials to GitHub.
+Create a local MySQL database for the application. Set `DB_URL` to its JDBC URL, `DB_USERNAME` to its login and `DB_PASSWORD` to that login's password in the shell from which you start the server. Optional `PORT` overrides the listening port. The [runtime configuration](src/main/resources/application.properties) reads these environment variables.
 
 ### 4. Run the Application
 
