@@ -16,6 +16,16 @@ It is also intended to help developers understand how a real-world Java web appl
 
 The project is currently under active development, and more HR modules will be added over time.
 
+## Implemented workflows
+
+| Area | Current entry points |
+| --- | --- |
+| Public site | [MainController](src/main/java/com/example/hrms/controller/MainController.java) serves registration, sign-in, job listings and contact enquiries. |
+| Job seeker | [UserController](src/main/java/com/example/hrms/controller/UserController.java) handles the candidate dashboard, profile, job applications, responses and password changes. |
+| Administrator | [AdminController](src/main/java/com/example/hrms/controller/AdminController.java) manages job postings, applications, enquiries, feedback and complaints. |
+
+The application renders [Thymeleaf templates](src/main/resources/templates). The planned modules below describe possible extensions.
+
 ## Tech Stack
 
 * Java 17
