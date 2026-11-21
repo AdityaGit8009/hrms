@@ -136,6 +136,10 @@ If Maven is already installed:
 mvn spring-boot:run
 ```
 
+## Local verification
+
+From the repository root, run `.\mvnw.cmd test` on Windows or `./mvnw test` on macOS and Linux. Tests use a separate H2 database in MySQL compatibility mode. The normal application continues to use the MySQL connection configured above.
+
 ## Docker Support
 
 A `Dockerfile` is included in the repository, making it possible to containerize the application for deployment.
