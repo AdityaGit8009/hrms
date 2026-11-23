@@ -6,6 +6,20 @@ The goal of this project is to create a practical and maintainable HR management
 
 The project is open source and welcomes improvements, bug fixes, feature suggestions, and contributions from other developers.
 
+## PeopleOps HRMS
+
+PeopleOps is a second Spring Boot application in this repository. Employees can check in and out, request leave and track approvals. HR staff can manage departments, employee records and recruitment. Administrators can provision accounts and review the audit trail.
+
+To start PeopleOps from the repository root in PowerShell 7.1 or later, choose a 12–64 character password for the first administrator account. The default local profile stores data in H2.
+
+```powershell
+cd peopleops
+$env:HRMS_ADMIN_PASSWORD = Read-Host 'Choose your initial admin password' -MaskInput
+.\mvnw.cmd spring-boot:run
+```
+
+Open http://localhost:8080 and sign in as `admin`. The project guide includes the first-use walkthrough, test commands and MySQL configuration. [PeopleOps project guide](peopleops/README.md) · [Hindi quick start](peopleops/START_HERE_HINDI.md)
+
 ## About the Project
 
 Managing employee-related information manually can become difficult as an organization grows.
@@ -54,7 +68,7 @@ The main goals of this project are:
 
 ## Planned Modules
 
-The project is being developed incrementally. Planned HRMS functionality includes:
+The following roadmap applies to the application at the repository root.
 
 * Employee Management
 * Department Management
@@ -80,6 +94,7 @@ hrms/
 │   │
 │   └── test/
 │
+├── peopleops/    Independent HR operations application
 ├── material/
 ├── .mvn/
 ├── Dockerfile
