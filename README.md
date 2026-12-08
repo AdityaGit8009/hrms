@@ -30,6 +30,14 @@ It is also intended to help developers understand how a real-world Java web appl
 
 The project is currently under active development, and more HR modules will be added over time.
 
+## Public careers browser demo
+
+[Open the live demo](https://adityagit-hrms-careers.vercel.app)
+
+Run `python tools/build-public-preview.py target/public-preview` from the repository root, then open `target/public-preview/index.html`. The standalone guide reuses the public careers page's recruitment stages, artwork, and interactive FAQ.
+
+The complete root HRMS application runs on Spring Boot with MySQL. The PeopleOps application has its own startup and persistence settings.
+
 ## Implemented workflows
 
 | Area | Current entry points |
