@@ -129,14 +129,14 @@ cd hrms
 
 ### 3. Configure the database
 
-Create a local MySQL database for the application. Set `DB_URL` to its JDBC URL, `DB_USERNAME` to its login and `DB_PASSWORD` to that login's password in the shell from which you start the server. Optional `PORT` overrides the listening port. The [runtime configuration](src/main/resources/application.properties) reads these environment variables.
+Create a local MySQL database for the application. Set `DB_URL` to its JDBC URL, `DB_USERNAME` to its login and `DB_PASSWORD` to that login's password in the shell from which you start the server. The application listens on port 8282 by default. Set `PORT` to use a different listening port. The [runtime configuration](src/main/resources/application.properties) reads these environment variables.
 
 ### 4. Run the Application
 
-On Windows:
+In PowerShell:
 
-```bash
-mvnw.cmd spring-boot:run
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
 
 On Linux/macOS:
@@ -168,10 +168,10 @@ docker build -t hrms .
 Run it:
 
 ```bash
-docker run -p 8080:8080 hrms
+docker run --env DB_URL --env DB_USERNAME --env DB_PASSWORD --env PORT=10000 -p 8080:10000 hrms
 ```
 
-Environment-specific database credentials should be supplied securely rather than hard-coded into the application.
+Set `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` in the shell before running the container. Open `http://localhost:8080`; the command maps that host port to port 10000 in the container. Use a database hostname reachable from inside the container. If MySQL runs on the host with Docker Desktop, use `host.docker.internal` in the JDBC URL.
 
 ## Open Source
 
