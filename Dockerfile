@@ -13,6 +13,7 @@ WORKDIR /app
 
 COPY --from=build /app/target/hrms-0.0.1-SNAPSHOT.jar app.jar
 
+ENV PORT=10000
 EXPOSE 10000
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
